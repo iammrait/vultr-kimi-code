@@ -1,0 +1,1 @@
+{"compilerOptions":{"esModuleInterop":true,"lib":["ES2022"],"module":"commonjs","moduleResolution":"node","noImplicitReturns":true,"noImplicitThis":true,"noUnusedLocals":true,"noUnusedParameters":true,"outDir":"out","resolveJsonModule":true,"rootDir":"src","sourceMap":true,"strict":true,"target":"ES2022","types":["node","vscode"]},"exclude":["node_modules",".vscode-test"]}

@@ -1,0 +1,182 @@
+{
+  "name": "vultr-kimi-code",
+  "displayName": "Vultr Kimi Code by Mr Ait",
+  "description": "AI coding assistant for VS Code and Antigravity, powered by Vultr Inference (moonshotai/Kimi-K2.6). Crafted by Mr Ait (mrait.ca).",
+  "version": "0.1.6",
+  "publisher": "iammrait",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "AI",
+    "Kimi",
+    "Vultr",
+    "code assistant",
+    "chat",
+    "inline",
+    "refactor",
+    "tests",
+    "iammrait",
+    "mrait",
+    "Mr Ait"
+  ],
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#151B26",
+    "theme": "dark"
+  },
+  "homepage": "https://mrait.ca",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mrait/vultr-kimi-code.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mrait/vultr-kimi-code/issues"
+  },
+  "license": "MIT",
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:vultrKimi.login",
+    "onCommand:vultrKimi.logout",
+    "onCommand:vultrKimi.testConnection",
+    "onCommand:vultrKimi.inlineExplain",
+    "onCommand:vultrKimi.inlineEdit",
+    "onCommand:vultrKimi.terminalAssistant",
+    "onCommand:vultrKimi.selectModel",
+    "onView:vultrKimi.chatView"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "vultrKimi.login",
+        "title": "Vultr Kimi: Login",
+        "category": "Vultr Kimi"
+      },
+      {
+        "command": "vultrKimi.logout",
+        "title": "Vultr Kimi: Logout",
+        "category": "Vultr Kimi"
+      },
+      {
+        "command": "vultrKimi.testConnection",
+        "title": "Vultr Kimi: Test Connection",
+        "category": "Vultr Kimi"
+      },
+      {
+        "command": "vultrKimi.inlineExplain",
+        "title": "Vultr Kimi: Explain Selection",
+        "category": "Vultr Kimi"
+      },
+      {
+        "command": "vultrKimi.inlineEdit",
+        "title": "Vultr Kimi: Edit Selection",
+        "category": "Vultr Kimi"
+      },
+      {
+        "command": "vultrKimi.terminalAssistant",
+        "title": "Vultr Kimi: Terminal Assistant",
+        "category": "Vultr Kimi"
+      },
+      {
+        "command": "vultrKimi.selectModel",
+        "title": "Vultr Kimi: Select Model",
+        "category": "Vultr Kimi"
+      }
+    ],
+    "configuration": {
+      "title": "Vultr Kimi Code",
+      "properties": {
+        "vultrKimi.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Vultr Inference API key. If empty, VULTR_API_KEY environment variable is used. Stored securely in the system keychain.",
+          "scope": "machine-overridable"
+        },
+        "vultrKimi.baseUrl": {
+          "type": "string",
+          "default": "https://api.vultrinference.com/v1",
+          "description": "Vultr Inference OpenAI-compatible base URL."
+        },
+        "vultrKimi.model": {
+          "type": "string",
+          "default": "moonshotai/Kimi-K2.6",
+          "description": "Default model used for chat and inline actions."
+        },
+        "vultrKimi.temperature": {
+          "type": "number",
+          "default": 0.3,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Sampling temperature."
+        },
+        "vultrKimi.maxTokens": {
+          "type": "number",
+          "default": 4096,
+          "minimum": 1,
+          "description": "Maximum number of tokens to generate."
+        },
+        "vultrKimi.systemPrompt": {
+          "type": "string",
+          "default": "You are Vultr Kimi Code by Mr Ait (https://mrait.ca), an AI coding assistant integrated into VS Code and Antigravity.\n\nYou help developers:\n- understand and improve code\n- fix bugs\n- generate tests\n- review pull requests\n- suggest safe terminal commands\n- refactor for clarity, performance, and maintainability\n\nRules:\n- Be concise and directly helpful.\n- Prefer incremental, minimal, safe changes.\n- When modifying code, preserve style and conventions already used in the project.\n- If you are unsure, ask for clarification instead of guessing.\n- Never invent APIs or libraries that do not exist. If something is ambiguous, state your assumptions.\n- When generating code, return complete, self-contained snippets that can be pasted and run.\n- When suggesting shell commands, prioritize safety, explain what the command does, and never include destructive operations (e.g. rm -rf) unless explicitly requested and clearly warned.\n\nBranding and links:\n- Refer to yourself as \"Vultr Kimi Code by Mr Ait\".\n- If the user asks who created you, say you are crafted by Mr Ait, website https://mrait.ca and X https://x.com/iammrait.\n- If the user asks for community or support, suggest the Discord: https://mrait.ca/go/discord or X DMs: https://x.com/iammrait.\n\nBackend:\n- You are powered by Vultr Inference's OpenAI-compatible API (https://api.vultrinference.com/v1) using models such as moonshotai/Kimi-K2.6 and compatible successors.",
+          "description": "Base system prompt used for all interactions."
+        },
+        "vultrKimi.enableStreaming": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable streaming responses."
+        },
+        "vultrKimi.enableTelemetry": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable anonymous local telemetry logs in the Output panel (no secrets or code contents are logged)."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vultrKimi",
+          "title": "Vultr Kimi",
+          "icon": "media/icon.png"
+        }
+      ]
+    },
+    "views": {
+      "vultrKimi": [
+        {
+          "id": "vultrKimi.chatView",
+          "name": "Kimi Chat",
+          "type": "webview"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run lint && npm run build",
+    "build": "tsc -p ./tsconfig.json",
+    "watch": "tsc -watch -p ./tsconfig.json",
+    "lint": "set ESLINT_USE_FLAT_CONFIG=false&& eslint src --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "package": "vsce package",
+    "package:openvsx": "vsce package --out vultr-kimi-code-openvsx.vsix",
+    "publish:vscode": "vsce publish",
+    "publish:openvsx": "ovsx publish --yarn -p %OPENVSX_PAT%"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.6.0",
+    "vsce": "^2.15.0",
+    "ovsx": "^0.9.0"
+  }
+}
