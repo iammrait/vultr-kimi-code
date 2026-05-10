@@ -78,7 +78,6 @@ class ChatViewProvider {
             '<div class="vk-name">Vultr Kimi Code</div>' +
             '<div class="vk-subtitle">by <a href="https://mrait.ca" target="_blank" rel="noopener noreferrer">Mr Ait</a> ' +
             '&middot; <a href="https://mrait.ca/go/discord" target="_blank" rel="noopener noreferrer">Discord</a> ' +
-            '&middot; <a href="https://x.com/iammrait" target="_blank" rel="noopener noreferrer">X</a> ' +
             '&middot; Powered by Vultr Inference &middot; <span id="vk-model-label"></span></div>' +
             '</div>' +
             '<div id="vk-status" class="vk-status">Idle</div>' +
